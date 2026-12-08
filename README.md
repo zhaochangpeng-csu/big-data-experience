@@ -43,7 +43,7 @@ python scripts/prepare_trace.py --archive data/machine_usage.tar.gz \
 
 ## 绘图和结果文件
 
-- `figures/`：两幅图的 PDF、SVG、600 dpi PNG/TIFF 和审查结果。图 1 展示按固定规则选出的一个测试片段与基线验证曲线；图 2 展示三个种子配对误差和条件性时间块区间，具体说明在各自图注中。
+- `figures/`：数据图 1、2 的 PDF、SVG、600 dpi PNG/TIFF 和审查结果，以及 PaperBanana 生成的 [模型架构图](figures/figure3_tfegru_architecture.png)和[实验流程图](figures/figure4_experiment_pipeline.png)。图 1 展示按固定规则选出的一个测试片段与基线验证曲线；图 2 展示三个种子配对误差和条件性时间块区间。示意图中的波形与观测格子的数字是说明用示例，不是实验原始数据；生成方法与图注见 [示意图说明](figures/diagram_provenance.md)。
 - `source_data/`：图表数据、机器名单、配对差异、案例选取规则。`scripts/plot_publication_figures.py` 可用这些小文件重新绘图；无须下载原始大数据。它借鉴 [nature-figure](https://github.com/Yuan1z0825/nature-skills/tree/main/skills/nature-figure) 的配对绘图模板和出版样式，并非 Nature 官方模板。
 - `results/`：每次训练的配置与每轮验证结果、冻结的选择、逐种子测试指标和配对统计。
 - `checkpoints/confirm/`：确认组三个种子的基线及获选改进模型检查点。

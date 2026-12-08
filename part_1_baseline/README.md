@@ -32,3 +32,9 @@ python common/evaluate_test.py --data data/confirmation/alibaba_100.csv \
 也可使用仓库保存的 `checkpoints/confirm/baseline_41/best.pt`，跳过训练直接测试。服务器上的海光 PyTorch 使用时把 `--device cpu` 改为可用的 `cuda:N`；Mac 采用 CPU 可运行但训练会慢。种子 42、43 更改命令中的种子与输出路径。评测脚本只读取可信来源的检查点。
 
 原论文：[TFEGRU](https://doi.org/10.1109/TSC.2024.3517324)；数据：[Alibaba Cluster Trace v2018](https://github.com/alibaba/clusterdata/tree/master/cluster-trace-v2018)。作者未提供可确认一致的机器名单，加上本项目仅用训练段拟合归一化，不能将本项目数值描述为与论文完全同条件的逐数值复现。
+
+## 模型结构示意图
+
+![TFEGRU 模型结构示意图](../figures/figure3_tfegru_architecture.png)
+
+输入先按最后一个观测值中心化，经频域变换和残差连接后输入 GRU 与注意力模块；预测前恢复最后观测值。图中的 Smooth L1 为改进方案的训练目标，基线使用归一化 MSE，二者模型架构相同。[生成及核对说明](../figures/diagram_provenance.md)。

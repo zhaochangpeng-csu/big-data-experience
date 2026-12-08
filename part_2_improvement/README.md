@@ -36,3 +36,9 @@ python common/evaluate_test.py --data data/confirmation/alibaba_100.csv \
 ```
 
 也可用仓库保存的 `checkpoints/confirm/raw_huber_41/best.pt` 直接测试。海光 PyTorch 环境中可改用可用的 `cuda:N`；种子 42、43 修改输出路径和种子。检查点只应从可信来源加载。确认组仍与开发组来自同一集群和时间范围，不能据此保证其他集群也会涨点。
+
+## 实验流程示意图
+
+![实验流程示意图](../figures/figure4_experiment_pipeline.png)
+
+图中 CPU 曲线和目标观测格的数字仅为示意；验证 MAE 和确认组结果对应实验记录。[生成及核对说明](../figures/diagram_provenance.md)。
