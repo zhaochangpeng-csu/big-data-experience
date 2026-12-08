@@ -1,0 +1,9 @@
+{
+  "data": "data/development/alibaba_100.csv",
+  "out": "runs/dev/local_42",
+  "model": "local",
+  "seed": 42,
+  "device": "cuda:3",
+  "epochs": 100,
+  "patience": 5
+}

@@ -1,0 +1,22 @@
+{
+  "model": "baseline",
+  "seed": 43,
+  "best_epoch": 1,
+  "validation_mae": 2.6676349209904795,
+  "all_targets": {
+    "count": 1360200,
+    "mae_cpu_pp": 2.7119674682617188,
+    "mse_cpu_pp2": 17.583454132080078,
+    "mae_normalized": 0.0373677983880043,
+    "mse_normalized": 0.0033251175191253424
+  },
+  "observed_targets": {
+    "count": 1343485,
+    "mae_cpu_pp": 2.7389090061187744,
+    "mse_cpu_pp2": 17.791370391845703,
+    "mae_normalized": 0.037741124629974365,
+    "mse_normalized": 0.003364550182595849
+  },
+  "observed_fraction": 0.9877113659755918,
+  "selection": "frozen before this test evaluation"
+}

@@ -1,0 +1,9 @@
+{
+  "data": "data/development/alibaba_100.csv",
+  "out": "runs/dev/raw_huber_41",
+  "model": "raw_huber",
+  "seed": 41,
+  "device": "cuda:2",
+  "epochs": 100,
+  "patience": 5
+}

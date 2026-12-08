@@ -1,0 +1,34 @@
+{
+  "selected_model": "raw_huber",
+  "selection_rule": "minimum mean development validation MAE in CPU percentage points over seeds 41 42 43; before any new-machine test",
+  "validation_mae_by_seed": {
+    "baseline": [
+      2.670626118256409,
+      2.6678858489629507,
+      2.6672611375452497
+    ],
+    "raw_huber": [
+      2.6328999866097815,
+      2.630676721162548,
+      2.6260192423791184
+    ],
+    "local": [
+      2.6453868070561835,
+      2.6424328425702757,
+      2.6442030222647017
+    ]
+  },
+  "validation_mean_mae": {
+    "baseline": 2.6685910349215365,
+    "raw_huber": 2.6298653167171495,
+    "local": 2.6440075572970536
+  },
+  "seeds": [
+    41,
+    42,
+    43
+  ],
+  "test_primary": "mean MAE across 3 seeds evaluated only on observed test targets from disjoint 100 machines",
+  "test_secondary": "MSE and all-target results on same machines; prior-development-machines test exploratory",
+  "block_bootstrap": "1-hour contiguous blocks, 10000 paired replicates, seed 20261208"
+}

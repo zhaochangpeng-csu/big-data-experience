@@ -1,0 +1,22 @@
+{
+  "model": "raw_huber",
+  "seed": 43,
+  "best_epoch": 8,
+  "validation_mae": 2.6319511678544516,
+  "all_targets": {
+    "count": 1360200,
+    "mae_cpu_pp": 2.6780478954315186,
+    "mse_cpu_pp2": 17.410329818725586,
+    "mae_normalized": 0.03691646084189415,
+    "mse_normalized": 0.0033004607539623976
+  },
+  "observed_targets": {
+    "count": 1343485,
+    "mae_cpu_pp": 2.7053091526031494,
+    "mse_cpu_pp2": 17.61749267578125,
+    "mae_normalized": 0.03729374334216118,
+    "mse_normalized": 0.003339773742482066
+  },
+  "observed_fraction": 0.9877113659755918,
+  "selection": "frozen before this test evaluation"
+}

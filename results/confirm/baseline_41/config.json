@@ -1,0 +1,9 @@
+{
+  "data": "data/confirmation/alibaba_100.csv",
+  "out": "runs/confirm/baseline_41",
+  "model": "baseline",
+  "seed": 41,
+  "device": "cuda:1",
+  "epochs": 100,
+  "patience": 5
+}

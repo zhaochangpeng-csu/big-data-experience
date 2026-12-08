@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.DS_Store
+.venv/
+data/
+runs/
+*.pth
+*.pt
+*.npz
+!checkpoints/**/*.pt

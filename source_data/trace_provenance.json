@@ -1,0 +1,6 @@
+{
+  "machine": "m_1061",
+  "selection": "first machine in sorted list; first 180 test timepoints; seed 41 baseline",
+  "period_seconds": 10,
+  "missing": "blank observed values"
+}

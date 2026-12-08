@@ -1,0 +1,7 @@
+{
+  "best_validation_mae_cpu_pp": 2.6678858489629507,
+  "epochs": 8,
+  "seed": 42,
+  "model": "baseline",
+  "elapsed_training_seconds": 67.51622152328491
+}

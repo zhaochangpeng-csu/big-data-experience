@@ -1,0 +1,7 @@
+{
+  "best_validation_mae_cpu_pp": 2.6352801891495736,
+  "epochs": 10,
+  "seed": 41,
+  "model": "raw_huber",
+  "elapsed_training_seconds": 86.16575574874878
+}

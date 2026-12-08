@@ -1,0 +1,17 @@
+{
+  "seeds": [
+    41,
+    42,
+    43
+  ],
+  "choice": "raw_huber",
+  "point_estimate": -0.029882287096603587,
+  "confidence_interval": [
+    -0.03243477264631693,
+    -0.02747350093189517
+  ],
+  "block_length_seconds": 3600,
+  "resamples": 10000,
+  "unit": "CPU percentage points",
+  "target": "observed only"
+}
