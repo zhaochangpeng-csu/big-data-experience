@@ -1,5 +1,5 @@
 {
-  "source": "collab_release/scripts/plot_publication_figures.py",
+  "source": "scripts/plot_publication_figures.py",
   "backend": "python",
   "summary": {
     "ready": true,

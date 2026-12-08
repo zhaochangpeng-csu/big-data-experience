@@ -19,7 +19,7 @@ if skill_scripts.is_dir():
 else:
  require_matplotlib_panel_alignment=None
  if os.environ.get('REQUIRE_NATURE_AUDIT')=='1': raise SystemExit('nature-figure alignment auditor unavailable')
-base='#435A70'; proposed='#C8654A'; faint='#A9B4BA'; observed='#263746'
+base='#2557D6'; proposed='#E85049'; faint='#9CB0D9'; observed='#1646A1'
 mpl.rcParams.update({'font.family':'sans-serif','font.sans-serif':['Arial','Helvetica','DejaVu Sans'],'font.size':8,'axes.labelsize':8,'xtick.labelsize':7,'ytick.labelsize':7,'legend.fontsize':7,'axes.linewidth':.7,'axes.spines.top':False,'axes.spines.right':False,'xtick.major.width':.7,'ytick.major.width':.7,'svg.fonttype':'none','pdf.fonttype':42,'figure.facecolor':'white','savefig.facecolor':'white'})
 def read(name):
  with (src/name).open(newline='') as f:return list(csv.DictReader(f))
@@ -43,13 +43,15 @@ def figure_baseline():
  t=np.array([float(r['minute']) for r in trace]); actual=np.array([float(r['observed_cpu_percent']) if r['observed'] == '1' else np.nan for r in trace]); predicted=np.array([float(r['prediction_cpu_percent']) for r in trace])
  fig,axs=plt.subplots(1,2,figsize=(178/25.4,73/25.4));fig.subplots_adjust(left=.095,right=.985,bottom=.22,top=.82,wspace=.36)
  a,b=axs; label(a,'a');label(b,'b')
+ for ax in axs:
+  ax.set_facecolor('#F5F8FF'); ax.set_axisbelow(True); ax.grid(axis='y',color='#DEE8FA',linewidth=.55)
  a.plot(t,actual,color=observed,lw=1.15,label='Observed',zorder=3)
  a.plot(t,predicted,color=proposed,lw=.95,ls='--',label='TFEGRU',zorder=2)
  a.set(xlabel='Minutes from start of test segment',ylabel='CPU utilization (%)',xlim=(0,30))
  a.set_title('One machine · first 30 min',loc='left',fontsize=8,pad=8)
  a.legend(loc='upper center',bbox_to_anchor=(.5,1.22),ncol=2,handlelength=2,columnspacing=1,frameon=False)
  a.spines['left'].set_bounds(0,100);a.set_ylim(0,100);a.set_yticks([0,25,50,75,100]);a.set_xticks([0,10,20,30]);a.tick_params(length=3)
- colors=('#294F6D','#668BA1','#A7B9C2'); styles=('-','--',':')
+ colors=('#2455D6','#009E86','#AE3FBE'); styles=('-','--',':')
  for seed,color,style in zip((41,42,43),colors,styles):
   group=[r for r in val if int(r['seed'])==seed]
   b.plot([int(r['epoch']) for r in group],[float(r['validation_mae_cpu_pp']) for r in group],color=color,ls=style,lw=1.25,label=f'Seed {seed}')
@@ -65,6 +67,9 @@ def figure_improvement():
  original=np.array([get(s,'TFEGRU') for s in seeds]); modified=np.array([get(s,'TFEGRU + Smooth L1') for s in seeds]); differences=modified-original
  fig,axs=plt.subplots(1,2,figsize=(178/25.4,73/25.4));fig.subplots_adjust(left=.10,right=.985,bottom=.23,top=.82,wspace=.48)
  a,b=axs;label(a,'a');label(b,'b')
+ for ax in axs:
+  ax.set_facecolor('#F5F8FF');ax.set_axisbelow(True)
+ a.grid(axis='y',color='#DEE8FA',linewidth=.55)
  # The paired structure follows nature-figure's paired CSV template; for n=3
  # individual replicates and their connecting lines are more honest than boxes.
  for x,y in zip(original,modified): a.plot([0,1],[x,y],color=faint,lw=.9,zorder=1)
@@ -74,7 +79,8 @@ def figure_improvement():
  ci=np.array(meta['confidence_interval']);mean=float(meta['point_estimate']);b.axvline(0,color='#8E9AA2',lw=.8,ls='--',zorder=1)
  b.scatter(differences,[3,2,1],s=26,color=base,edgecolors='white',linewidths=.4,zorder=3)
  b.errorbar(mean,0,xerr=np.array([[mean-ci[0]],[ci[1]-mean]]),fmt='D',markersize=5,color=proposed,elinewidth=2,capsize=0,zorder=4)
- b.set_yticks([3,2,1,0],['Seed 41','Seed 42','Seed 43','Mean + 95% CI']);b.set_ylim(-.6,3.6);b.set_xlim(-.045,.007);b.set_xticks([-.04,-.03,-.02,-.01,0]);b.set_xlabel('MAE change (CPU pp)');b.set_title('Paired effect · lower is better',loc='left',fontsize=8,pad=8);b.tick_params(length=3)
+ reduction=100*(original.mean()-modified.mean())/original.mean()
+ b.set_yticks([3,2,1,0],['Seed 41','Seed 42','Seed 43','Mean + 95% CI']);b.set_ylim(-.6,3.6);b.set_xlim(-.045,.007);b.set_xticks([-.04,-.03,-.02,-.01,0]);b.set_xlabel('MAE change (CPU pp)');b.set_title(f'Paired effect · {reduction:.2f}% lower MAE',loc='left',fontsize=8,pad=8);b.tick_params(length=3)
  save(fig,'figure2_improvement')
 if __name__=='__main__':
  figure_baseline();figure_improvement()
